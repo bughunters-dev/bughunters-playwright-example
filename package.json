@@ -1,0 +1,71 @@
+{
+  "name": "@bughunters/vision",
+  "version": "1.2.0",
+  "description": "InfoSec-friendly AI Visual Testing for Playwright.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./reporter": {
+      "require": "./dist/reporter.js",
+      "import": "./dist/reporter.js",
+      "default": "./dist/reporter.js",
+      "types": "./dist/reporter.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "reporter.js",
+    "reporter.d.ts",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://bughunters.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bughunters/vision.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "funding": "https://bughunters.dev",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "release:tag": "node -e \"const v=require('./package.json').version; const {execSync}=require('child_process'); execSync('git tag v'+v, {stdio:'inherit'}); execSync('git push origin v'+v, {stdio:'inherit'}); console.log('Tagged and pushed: v'+v);\""
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "visual-testing",
+    "visual-regression",
+    "ai",
+    "claude",
+    "qa",
+    "e2e",
+    "pixelmatch"
+  ],
+  "author": "BugHunters Vision <hello@bughunters.dev>",
+  "license": "MIT",
+  "dependencies": {
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.0.0",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.4",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.20.0"
+  }
+}
